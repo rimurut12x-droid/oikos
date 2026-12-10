@@ -6,7 +6,7 @@ Write what you bought the way you would text a friend, or snap the receipt. Oiko
 
 Built for [Burn The Chat](https://www.burnthechat.com), the OpenUI buildathon, Application track.
 
-- **Live:** _add URL after deploy_
+- **Live:** https://oikos-phi-beryl.vercel.app
 - **Demo video:** _add link_
 
 ## Why an interface beats a chat answer here
