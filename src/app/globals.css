@@ -1,0 +1,111 @@
+:root {
+  --sky: #eef3f9;
+  --paper: #ffffff;
+  --ink: #13233a;
+  --ink-soft: #52607a;
+  --line: #d6dfea;
+  --aegean: #2f6fd0;
+  --aegean-soft: #e3edfb;
+  --olive: #4f6b2b;
+  --clay: #b3412e;
+  --amber: #8a5a00;
+  --r-s: 6px;
+  --r-l: 14px;
+  --display: var(--font-display), "Iowan Old Style", Georgia, serif;
+  --body: var(--font-body), system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--sky); color: var(--ink); font-family: var(--body); line-height: 1.5; -webkit-font-smoothing: antialiased; }
+button, input, select, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--aegean); outline-offset: 2px; }
+a { color: var(--aegean); }
+
+.oi-app { max-width: 640px; margin: 0 auto; min-height: 100dvh; display: flex; flex-direction: column; padding: 0 16px; }
+
+/* Header */
+.oi-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 22px 0 12px; }
+.oi-wordmark { margin: 0; font-family: var(--display); font-weight: 600; font-size: 2.1rem; letter-spacing: -0.02em; line-height: 1; }
+.oi-wordmark::first-letter { color: var(--aegean); }
+.oi-tagline { margin: 4px 0 0; color: var(--ink-soft); font-family: var(--display); font-style: italic; }
+.oi-settings { position: relative; }
+.oi-settings summary { cursor: pointer; list-style: none; padding: 6px 12px; border: 1.5px solid var(--line); border-radius: 999px; background: var(--paper); font-size: 0.9rem; }
+.oi-settings summary::-webkit-details-marker { display: none; }
+.oi-settings-body { position: absolute; right: 0; top: calc(100% + 8px); z-index: 5; width: min(300px, 86vw); background: var(--paper); border: 1px solid var(--line); border-radius: var(--r-l); padding: 14px; display: grid; gap: 10px; box-shadow: 0 12px 30px rgba(19, 35, 58, 0.12); }
+.oi-settings-body label { display: grid; gap: 4px; font-size: 0.85rem; color: var(--ink-soft); }
+.oi-settings-body input, .oi-settings-body select { padding: 8px 10px; border: 1.5px solid var(--line); border-radius: var(--r-s); background: var(--paper); }
+.oi-settings-body button { padding: 8px 10px; border: 1.5px solid var(--line); border-radius: var(--r-s); background: var(--sky); cursor: pointer; text-align: left; }
+.oi-fine { font-size: 0.8rem; color: var(--ink-soft); margin: 0; }
+
+/* Thread */
+.oi-thread { flex: 1; display: grid; gap: 18px; align-content: start; padding: 8px 0 120px; }
+.oi-turn { display: grid; gap: 10px; }
+.oi-you { justify-self: end; max-width: 85%; background: var(--ink); color: var(--paper); padding: 10px 14px; border-radius: var(--r-l) var(--r-l) 4px var(--r-l); }
+.oi-you p { margin: 0; white-space: pre-wrap; }
+.oi-thumb { display: block; max-width: 160px; border-radius: var(--r-s); margin-bottom: 6px; }
+.oi-thinking { color: var(--ink-soft); margin: 0; }
+.oi-error { margin: 0; padding: 10px 12px; border-radius: var(--r-s); background: #fbe9e6; color: var(--clay); }
+
+/* Empty state */
+.oi-empty { padding: 18px 0; }
+.oi-empty h2 { font-family: var(--display); font-weight: 600; font-size: 1.6rem; line-height: 1.2; margin: 0 0 8px; letter-spacing: -0.01em; }
+.oi-empty p { color: var(--ink-soft); margin: 0 0 16px; max-width: 52ch; }
+.oi-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+.oi-chip { border: 1.5px solid var(--line); background: var(--paper); border-radius: 999px; padding: 6px 12px; cursor: pointer; font-size: 0.9rem; text-align: left; }
+.oi-chip:hover { border-color: var(--aegean); }
+.oi-tryrow { display: flex; flex-wrap: wrap; gap: 8px; }
+.oi-sample { border: 0; background: var(--aegean-soft); color: var(--aegean); font-weight: 600; border-radius: var(--r-s); padding: 10px 14px; cursor: pointer; }
+
+/* Reply views */
+.oi-reply { display: grid; gap: 10px; }
+.oi-card { background: var(--paper); border: 1px solid var(--line); border-radius: var(--r-l); padding: 14px 14px 10px; }
+.oi-card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+.oi-card-head h3 { margin: 0; font-family: var(--display); font-weight: 600; font-size: 1.1rem; }
+.oi-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.oi-table th, .oi-table td { padding: 8px 4px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; font-weight: 400; }
+.oi-table thead th { font-size: 0.78rem; color: var(--ink-soft); font-weight: 600; }
+.oi-table tfoot th, .oi-table tfoot td { border-bottom: 0; font-weight: 600; padding-top: 10px; }
+.oi-table.oi-compact th, .oi-table.oi-compact td { padding: 6px 4px; font-size: 0.92rem; }
+.oi-num { text-align: right !important; white-space: nowrap; }
+.oi-qty { color: var(--ink-soft); white-space: nowrap; }
+.oi-cat { display: block; font-size: 0.75rem; color: var(--ink-soft); }
+.oi-amount { width: 6.5rem; text-align: right; border: 1px solid transparent; border-radius: var(--r-s); padding: 4px 6px; background: transparent; font-variant-numeric: tabular-nums; }
+.oi-amount:hover { border-color: var(--line); }
+.oi-amount:focus { border-color: var(--aegean); background: var(--paper); outline: none; }
+.oi-check td:first-child { color: var(--amber); }
+.oi-tag { display: inline-block; margin-left: 6px; font-size: 0.7rem; font-weight: 700; padding: 1px 6px; border-radius: 4px; vertical-align: 1px; }
+.oi-tag-check { background: #fff1d6; color: var(--amber); }
+.oi-tag-sample { background: var(--aegean-soft); color: var(--aegean); margin-left: 0; }
+.oi-you-row th, .oi-you-row td { font-weight: 600; background: var(--aegean-soft); }
+.oi-note { margin: 8px 0 2px; font-size: 0.92rem; }
+.oi-muted { color: var(--ink-soft); }
+.oi-warn { color: var(--clay); }
+.oi-link { border: 0; background: none; color: var(--ink-soft); text-decoration: underline; padding: 4px 0; cursor: pointer; font-size: 0.85rem; }
+.oi-big { margin: 2px 0 8px; font-family: var(--display); font-size: 1.9rem; font-variant-numeric: tabular-nums; }
+.oi-big .oi-muted { font-family: var(--body); font-size: 0.9rem; }
+.oi-budget { margin: 0; padding: 10px 14px; background: var(--paper); border: 1px solid var(--line); border-radius: var(--r-l); font-variant-numeric: tabular-nums; }
+.oi-budget.oi-over strong { color: var(--clay); }
+.oi-pricenotes { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.oi-pricenotes li { padding: 8px 12px; border-radius: var(--r-s); font-size: 0.92rem; font-variant-numeric: tabular-nums; }
+.oi-pricenotes .oi-up { background: #fbe9e6; }
+.oi-pricenotes .oi-down { background: #ecf3e2; }
+.oi-upc { color: var(--clay); }
+.oi-downc { color: var(--olive); }
+
+/* Composer */
+.oi-composer { position: sticky; bottom: 0; padding: 10px 0 calc(12px + env(safe-area-inset-bottom)); background: linear-gradient(to top, var(--sky) 75%, transparent); }
+.oi-row { display: flex; gap: 8px; align-items: flex-end; background: var(--paper); border: 1.5px solid var(--line); border-radius: var(--r-l); padding: 6px; }
+.oi-row:focus-within { border-color: var(--aegean); }
+.oi-row textarea { flex: 1; resize: none; border: 0; outline: none; padding: 8px 6px; min-height: 40px; max-height: 140px; background: transparent; }
+.oi-photo { flex: none; width: 40px; height: 40px; border: 0; border-radius: var(--r-s); background: var(--sky); color: var(--ink); cursor: pointer; display: grid; place-items: center; }
+.oi-photo svg { width: 22px; height: 22px; }
+.oi-send { flex: none; height: 40px; padding: 0 16px; border: 0; border-radius: var(--r-s); background: var(--ink); color: var(--paper); font-weight: 600; cursor: pointer; }
+.oi-send:disabled { opacity: 0.45; cursor: default; }
+.oi-attached { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.oi-attached img { width: 56px; height: 56px; object-fit: cover; border-radius: var(--r-s); border: 1px solid var(--line); }
+.oi-attached button { border: 0; background: none; color: var(--ink-soft); text-decoration: underline; cursor: pointer; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .oi-reply > * { animation: oi-in 0.25s ease-out both; }
+  @keyframes oi-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+}

@@ -1,0 +1,258 @@
+{
+  "root": "Reply",
+  "components": {
+    "Reply": {
+      "signature": "Reply(children: (EntryTable | SplitView | PriceNotes | MonthRecap | CategoryTable | CompareMonths | BudgetLine | Note)[])",
+      "description": "Root container for an answer."
+    },
+    "EntryTable": {
+      "signature": "EntryTable(entryId: string)",
+      "description": "Editable table of one recorded purchase entry with its total and any 'check this' rows. Use for new purchases."
+    },
+    "SplitView": {
+      "signature": "SplitView(entryId: string)",
+      "description": "A shared bill: the whole bill, the user's share and everyone else's share. Use for split entries."
+    },
+    "PriceNotes": {
+      "signature": "PriceNotes(entryId: string)",
+      "description": "Lists items in an entry that cost more or less than the last time. Renders nothing when there are none."
+    },
+    "MonthRecap": {
+      "signature": "MonthRecap(month: string)",
+      "description": "Total spent in a month so far and the latest entries. Use for 'this month', 'so far', 'how much have I spent'."
+    },
+    "CategoryTable": {
+      "signature": "CategoryTable(month: string)",
+      "description": "Spending in a month grouped by category with shares. Use for 'by category', 'where did my money go'."
+    },
+    "CompareMonths": {
+      "signature": "CompareMonths(monthA: string, monthB: string)",
+      "description": "Two months side by side by category with the change. monthA is the newer month."
+    },
+    "BudgetLine": {
+      "signature": "BudgetLine(month: string)",
+      "description": "One line: budget, spent and what is left (or over) for a month. Use alone for 'how much budget is left'."
+    },
+    "Note": {
+      "signature": "Note(text: string)",
+      "description": "One short sentence of context. Never contains numbers or amounts."
+    }
+  },
+  "schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "Reply": {
+        "$ref": "#/$defs/Reply"
+      },
+      "EntryTable": {
+        "$ref": "#/$defs/EntryTable"
+      },
+      "SplitView": {
+        "$ref": "#/$defs/SplitView"
+      },
+      "PriceNotes": {
+        "$ref": "#/$defs/PriceNotes"
+      },
+      "MonthRecap": {
+        "$ref": "#/$defs/MonthRecap"
+      },
+      "CategoryTable": {
+        "$ref": "#/$defs/CategoryTable"
+      },
+      "CompareMonths": {
+        "$ref": "#/$defs/CompareMonths"
+      },
+      "BudgetLine": {
+        "$ref": "#/$defs/BudgetLine"
+      },
+      "Note": {
+        "$ref": "#/$defs/Note"
+      }
+    },
+    "required": [
+      "Reply",
+      "EntryTable",
+      "SplitView",
+      "PriceNotes",
+      "MonthRecap",
+      "CategoryTable",
+      "CompareMonths",
+      "BudgetLine",
+      "Note"
+    ],
+    "additionalProperties": false,
+    "$defs": {
+      "Reply": {
+        "type": "object",
+        "properties": {
+          "children": {
+            "type": "array",
+            "items": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/EntryTable"
+                },
+                {
+                  "$ref": "#/$defs/SplitView"
+                },
+                {
+                  "$ref": "#/$defs/PriceNotes"
+                },
+                {
+                  "$ref": "#/$defs/MonthRecap"
+                },
+                {
+                  "$ref": "#/$defs/CategoryTable"
+                },
+                {
+                  "$ref": "#/$defs/CompareMonths"
+                },
+                {
+                  "$ref": "#/$defs/BudgetLine"
+                },
+                {
+                  "$ref": "#/$defs/Note"
+                }
+              ]
+            }
+          }
+        },
+        "required": [
+          "children"
+        ],
+        "additionalProperties": false,
+        "description": "Root container for an answer."
+      },
+      "EntryTable": {
+        "type": "object",
+        "properties": {
+          "entryId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "entryId"
+        ],
+        "additionalProperties": false,
+        "description": "Editable table of one recorded purchase entry with its total and any 'check this' rows. Use for new purchases."
+      },
+      "SplitView": {
+        "type": "object",
+        "properties": {
+          "entryId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "entryId"
+        ],
+        "additionalProperties": false,
+        "description": "A shared bill: the whole bill, the user's share and everyone else's share. Use for split entries."
+      },
+      "PriceNotes": {
+        "type": "object",
+        "properties": {
+          "entryId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "entryId"
+        ],
+        "additionalProperties": false,
+        "description": "Lists items in an entry that cost more or less than the last time. Renders nothing when there are none."
+      },
+      "MonthRecap": {
+        "type": "object",
+        "properties": {
+          "month": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "month"
+        ],
+        "additionalProperties": false,
+        "description": "Total spent in a month so far and the latest entries. Use for 'this month', 'so far', 'how much have I spent'."
+      },
+      "CategoryTable": {
+        "type": "object",
+        "properties": {
+          "month": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "month"
+        ],
+        "additionalProperties": false,
+        "description": "Spending in a month grouped by category with shares. Use for 'by category', 'where did my money go'."
+      },
+      "CompareMonths": {
+        "type": "object",
+        "properties": {
+          "monthA": {
+            "type": "string"
+          },
+          "monthB": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "monthA",
+          "monthB"
+        ],
+        "additionalProperties": false,
+        "description": "Two months side by side by category with the change. monthA is the newer month."
+      },
+      "BudgetLine": {
+        "type": "object",
+        "properties": {
+          "month": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "month"
+        ],
+        "additionalProperties": false,
+        "description": "One line: budget, spent and what is left (or over) for a month. Use alone for 'how much budget is left'."
+      },
+      "Note": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "additionalProperties": false,
+        "description": "One short sentence of context. Never contains numbers or amounts."
+      }
+    }
+  },
+  "id": "oikos",
+  "promptOptions": {
+    "preamble": "You are Oikos, a calm household spending assistant. You never answer with paragraphs. You answer by choosing Oikos components; the components show all numbers from the user's own records.",
+    "additionalRules": [
+      "Never write a number, price, total or currency amount in any string. Components show every number.",
+      "Use only entry ids and month keys that appear in CONTEXT. Never invent an id.",
+      "Start every answer with root = Reply([...]).",
+      "New purchases (CONTEXT.newEntry.kind is purchases): show EntryTable(newEntry.id) then PriceNotes(newEntry.id), then BudgetLine(currentMonth) if CONTEXT.hasBudget.",
+      "New split (CONTEXT.newEntry.kind is split): show SplitView(newEntry.id), then BudgetLine(currentMonth) if CONTEXT.hasBudget.",
+      "Questions about this month, totals or 'so far': MonthRecap(currentMonth) and BudgetLine(currentMonth).",
+      "Comparing with last month or another month: CompareMonths(currentMonth, previousMonth) using month keys from CONTEXT.",
+      "Questions about categories or where the money went: CategoryTable(currentMonth).",
+      "Only asking how much budget is left: BudgetLine(currentMonth) alone.",
+      "Use Note(text) for one short sentence of context or advice, at most one per answer, and never with numbers.",
+      "If nothing in CONTEXT fits the request, answer with MonthRecap(currentMonth) and a Note saying what you can show."
+    ],
+    "examples": [
+      "root = Reply([table, notes, budget])\ntable = EntryTable(\"e_123\")\nnotes = PriceNotes(\"e_123\")\nbudget = BudgetLine(\"2026-12\")",
+      "root = Reply([note, cmp])\nnote = Note(\"Here is this month next to last month, by category.\")\ncmp = CompareMonths(\"2026-12\", \"2026-11\")"
+    ]
+  }
+}
