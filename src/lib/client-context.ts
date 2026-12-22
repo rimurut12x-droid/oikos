@@ -39,7 +39,7 @@ export async function photoToDataUrl(file: File, maxSide = 1600): Promise<string
 
 const ID_CALL = /\b(EntryTable|SplitView|PriceNotes)\(\s*["']([^"']*)["']\s*\)/g;
 const MONTH_CALL = /\b(MonthRecap|CategoryTable|BudgetLine)\(\s*["']([^"']*)["']\s*\)/g;
-const COMPARE_CALL = /\bCompareMonths\(\s*["']([^"']*)["']\s*,?\s*["']([^"']*)["']\s*\)/g;
+const COMPARE_CALL = /\bCompareMonths\(\s*["']([^"']*)["']\s*,\s*["']([^"']*)["']\s*\)/g;
 
 /** True only when every id and month the model used exists in the context it was given. */
 export function programFits(program: string, ctx: ViewContext): boolean {
