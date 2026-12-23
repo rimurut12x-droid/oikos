@@ -3,7 +3,7 @@ import { toCents } from "./money";
 import type { Item } from "./types";
 import type { ParseResult } from "./parse-schema";
 
-const TOKEN = /(\d[\d.,]*)\s*(k|m)?\b/gi;
+const TOKEN = /(\d(?:(?![km]\b)[\d.,])*)\s*(k|m)?\b/gi;
 const MULT: Record<string, number> = { k: 1e3, m: 1e6 };
 
 /** Every value a numeric token could mean, given either thousand-separator convention. */
