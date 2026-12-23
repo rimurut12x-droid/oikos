@@ -5,7 +5,7 @@ import type { ViewContext } from "./view-context";
 
 export function buildViewContext(entries: Entry[], settings: Settings, newEntry: Entry | null, now = new Date()): ViewContext {
   const currentMonth = monthKey(now);
-  const months = [...new Set([currentMonth, ...entries.map((e) => e.month)])].sort().reverse().slice(0, 36);
+  const months = [...new Set([currentMonth, ...entries.map((e) => e.month)])].sort((a, b) => a.localeCompare(b)).reverse().slice(0, 36);
   const recent = [...entries].sort((a, b) => b.createdAt.localeCompare(a.createdAt)).slice(0, 30);
   return {
     currentMonth,
